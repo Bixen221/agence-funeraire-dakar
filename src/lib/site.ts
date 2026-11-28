@@ -21,6 +21,7 @@ export const nav = [
   { href: "/services", label: "Formules" },
   { href: "/demarches", label: "Démarches" },
   { href: "/diaspora", label: "Diaspora" },
+  { href: "/lieux", label: "Lieux utiles" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -194,3 +195,28 @@ export const faq = [
     r: "La pièce d'identité du défunt et, si possible, celle du déclarant. Nous vous guidons pour le reste.",
   },
 ];
+
+export type Lieu = {
+  nom: string;
+  zone: string;
+  type: "morgue" | "musulman" | "chretien";
+};
+
+/** Lieux de Dakar où l'agence peut intervenir. Volontairement sans téléphone ni horaires, qui changent. */
+export const lieux: Lieu[] = [
+  { nom: "Hôpital Principal de Dakar", zone: "Plateau", type: "morgue" },
+  { nom: "Centre hospitalier national universitaire de Fann", zone: "Fann", type: "morgue" },
+  { nom: "Hôpital général Idrissa Pouye", zone: "Grand Yoff", type: "morgue" },
+  { nom: "Hôpital Dalal Jamm", zone: "Guédiawaye", type: "morgue" },
+  { nom: "Centre hospitalier national de Pikine", zone: "Pikine", type: "morgue" },
+  { nom: "Cimetière musulman de Yoff (Bakhiya)", zone: "Yoff", type: "musulman" },
+  { nom: "Cimetière musulman de Soumbédioune", zone: "Médina", type: "musulman" },
+  { nom: "Cimetière Saint-Lazare de Béthanie", zone: "Hann Bel-Air", type: "chretien" },
+  { nom: "Cimetière de Bel-Air", zone: "Hann Bel-Air", type: "chretien" },
+];
+
+export const lieuTypes = {
+  morgue: { label: "Morgues", court: "Morgue d'hôpital", action: "Nous faisons les formalités de sortie du corps et le transport vers le domicile, la prière ou le cimetière." },
+  musulman: { label: "Cimetières musulmans", court: "Cimetière musulman", action: "Nous organisons l'inhumation : permis d'inhumer, corbillard et accompagnement de la famille." },
+  chretien: { label: "Cimetières chrétiens", court: "Cimetière chrétien", action: "Nous réservons le caveau et organisons l'inhumation, du corbillard à l'accompagnement de la famille." },
+} as const;
