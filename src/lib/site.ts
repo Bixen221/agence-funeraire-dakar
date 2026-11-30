@@ -8,7 +8,7 @@ export const site = {
   email: "agencefunerairedakar@gmail.com",
   address: "Cité Damel, Dakar",
   zone: "Dakar, tout le Sénégal et accompagnement des familles à l'étranger",
-  url: "https://agencefunerairedakar.netlify.app",
+  url: "https://agencefunerairedakar.com",
 };
 
 export function whatsappLink(text?: string) {
