@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Formules } from "@/components/Formules";
 import { PageHero } from "@/components/PageHero";
 import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 
-export const metadata: Metadata = {
-  title: "Nos formules",
-  description: "Formules Basique, Premium et Spécial pour les familles musulmanes et chrétiennes à Dakar. Devis gratuit, 24 h/24.",
-};
+export const metadata: Metadata = pageMeta("/services", "Formules et tarifs des obsèques à Dakar", "Formules Basique, Premium et Spécial pour les familles musulmanes (dès 100 000 FCFA) et chrétiennes (dès 500 000 FCFA) à Dakar. Prix fixes, devis gratuit, 24 h/24.");
 
 export default function Services() {
   return (

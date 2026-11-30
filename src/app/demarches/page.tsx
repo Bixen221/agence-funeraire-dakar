@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 import { etapes } from "@/lib/site";
 import { DemarchesGuide } from "@/components/DemarchesGuide";
 
-export const metadata: Metadata = {
-  title: "Guide des démarches après un décès",
-  description: "Que faire après un décès au Sénégal ? Les étapes, de l'hôpital à l'inhumation : certificat de décès, état civil, permis d'inhumer, transport, cimetière.",
-};
+export const metadata: Metadata = pageMeta("/demarches", "Que faire après un décès au Sénégal ?", "Les démarches après un décès au Sénégal, de l'hôpital à l'inhumation : certificat de décès, état civil, permis d'inhumer, transport du corps, cimetière. Nous nous en chargeons.");
 
 export default function Demarches() {
   return (

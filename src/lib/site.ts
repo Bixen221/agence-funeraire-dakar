@@ -187,6 +187,10 @@ export const faq = [
     r: "Oui. Nous coordonnons toute la prise en charge sur place et vous tenons informé par WhatsApp, en tenant compte du décalage horaire.",
   },
   {
+    q: "Organisez-vous le rapatriement d'un corps vers le Sénégal ?",
+    r: "Oui. Si votre proche est décédé à l'étranger, nous coordonnons son retour avec l'agence funéraire du pays de départ, l'accueillons à l'aéroport de Dakar et assurons la suite jusqu'à l'inhumation. Le prix dépend du pays : nous vous faisons un devis avant tout engagement.",
+  },
+  {
     q: "Intervenez-vous hors de Dakar ?",
     r: "Oui. Nous intervenons à Dakar et dans les régions du Sénégal. Appelez-nous pour en parler.",
   },

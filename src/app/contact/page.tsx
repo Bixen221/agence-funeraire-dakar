@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
+import { faqJsonLd, JsonLd, pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 import { MailIcon, PhoneIcon, PinIcon, GlobeIcon } from "@/components/Icons";
 import { faq, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact et questions fréquentes",
-  description: "Contactez l'Agence Funéraire de Dakar 24 h/24 au 77 796 86 57. Cité Damel, Dakar. Intervention dans tout le Sénégal.",
-};
+export const metadata: Metadata = pageMeta("/contact", "Contact 24 h/24 et questions fréquentes", "Contactez l'Agence Funéraire de Dakar 24 h/24 au 77 796 86 57, par téléphone ou WhatsApp. Cité Damel, Dakar. Intervention dans tout le Sénégal.");
 
 export default function Contact() {
   const infos = [
@@ -52,6 +50,7 @@ export default function Contact() {
           ))}
         </div>
       </section>
+      <JsonLd data={faqJsonLd} />
     </>
   );
 }

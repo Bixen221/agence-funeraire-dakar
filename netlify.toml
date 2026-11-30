@@ -5,3 +5,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Une seule adresse pour Google et Bing : l'ancienne adresse Netlify renvoie vers le domaine officiel.
+[[redirects]]
+  from = "https://agencefunerairedakar.netlify.app/*"
+  to = "https://agencefunerairedakar.com/:splat"
+  status = 301
+  force = true
