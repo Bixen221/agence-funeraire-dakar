@@ -1,0 +1,7 @@
+# Configuration Netlify (Next.js détecté automatiquement, adaptateur OpenNext)
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
