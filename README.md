@@ -16,3 +16,8 @@ npm run dev
 
 ## Pages
 Accueil, Formules (`/services`), Démarches, Diaspora, Demande de prise en charge (envoi via Netlify Forms, déclaré dans `public/__forms.html`, ou WhatsApp), Contact + FAQ.
+
+## Hébergement Netlify
+- Production : https://agencefunerairedakar.netlify.app (déploiement auto à chaque push sur `main`, aperçu automatique pour chaque PR).
+- Formulaire `demande-devis` : déclaré dans `public/__forms.html` (à mettre à jour si on ajoute un champ). Détection des formulaires activée dans Project configuration > Forms.
+- Réception des demandes : Netlify > Forms > Form notifications > e-mail vers agencefunerairedakar@gmail.com. Les demandes sont aussi consultables dans l'onglet Forms.
