@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Serif_4, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyContact } from "@/components/ContactButtons";
 import { site } from "@/lib/site";
 
-const serif = Source_Serif_4({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-source-serif", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Polices hébergées dans le dépôt (licence SIL OFL) : le build ne dépend plus de Google Fonts.
+const serif = localFont({ src: "./fonts/source-serif-4.woff2", weight: "200 900", variable: "--font-source-serif", display: "swap" });
+const inter = localFont({ src: "./fonts/inter.woff2", weight: "100 900", variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
