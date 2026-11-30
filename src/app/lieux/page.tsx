@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 import { LieuxListe } from "@/components/LieuxListe";
 
-export const metadata: Metadata = {
-  title: "Lieux utiles à Dakar : morgues et cimetières",
-  description: "Morgues des hôpitaux et cimetières musulmans et chrétiens de Dakar où l'Agence Funéraire de Dakar intervient, avec leur emplacement sur Google Maps.",
-};
+export const metadata: Metadata = pageMeta("/lieux", "Morgues et cimetières de Dakar", "Morgues des hôpitaux et cimetières musulmans et chrétiens de Dakar (Yoff, Soumbédioune, Saint-Lazare, Bel-Air) où l'Agence Funéraire de Dakar intervient, avec leur plan Google Maps.");
 
 export default function Lieux() {
   return (

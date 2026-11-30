@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { WhatsAppButton } from "@/components/ContactButtons";
 import { CheckIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Familles à l'étranger",
-  description: "Vous vivez à l'étranger et un proche est décédé au Sénégal ? Nous prenons tout en charge sur place et vous informons sur WhatsApp.",
-};
+export const metadata: Metadata = pageMeta("/diaspora", "Diaspora : un proche décédé au Sénégal", "Vous vivez en France, en Italie, aux États-Unis ou ailleurs et un proche est décédé au Sénégal ? Nous gérons tout sur place et vous informons sur WhatsApp, 24 h/24.");
 
 const etapes = [
   { t: "Contactez-nous sur WhatsApp", d: `Écrivez ou appelez le ${site.phoneIntl}, à toute heure. Nous répondons en moins de 15 minutes.` },

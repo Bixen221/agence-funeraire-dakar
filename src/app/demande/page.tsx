@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Suspense } from "react";
 import { PageHero } from "@/components/PageHero";
 import { DemandeForm } from "@/components/DemandeForm";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Demande de prise en charge",
-  description: "Envoyez votre demande de prise en charge funéraire en ligne ou par WhatsApp. Réponse en moins de 15 minutes, 24 h/24.",
-};
+export const metadata: Metadata = pageMeta("/demande", "Demande de prise en charge funéraire", "Envoyez votre demande de prise en charge funéraire à Dakar en ligne ou par WhatsApp. Réponse en moins de 15 minutes, 24 h/24.");
 
 export default function Demande() {
   return (
