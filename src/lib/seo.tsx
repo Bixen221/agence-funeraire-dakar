@@ -32,7 +32,7 @@ export const funeralHomeJsonLd = {
   logo: `${site.url}/logo-512.png`,
   image: `${site.url}${ogImage.url}`,
   description:
-    "Pompes funèbres à Dakar : prise en charge complète du défunt de l'hôpital à l'inhumation, démarches administratives, lavage mortuaire, corbillard et cimetière. Familles musulmanes et chrétiennes, au Sénégal et dans la diaspora.",
+    "Pompes funèbres à Dakar : prise en charge complète du défunt de l'hôpital à l'inhumation, démarches administratives, lavage mortuaire, corbillard et cimetière. Rapatriement de corps vers le Sénégal. Familles musulmanes et chrétiennes, au Sénégal et dans la diaspora.",
   telephone: site.phoneIntl,
   email: site.email,
   address: { "@type": "PostalAddress", streetAddress: "Cité Damel", addressLocality: "Dakar", addressRegion: "Dakar", addressCountry: "SN" },

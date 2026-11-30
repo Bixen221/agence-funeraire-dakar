@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     "lavage mortuaire",
     "corbillard Dakar",
     "permis d'inhumer",
+    "rapatriement de corps Sénégal",
+    "rapatriement de corps France Sénégal",
     "décès au Sénégal diaspora",
   ],
   alternates: { canonical: "/" },

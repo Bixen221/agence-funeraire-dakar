@@ -6,13 +6,20 @@ import { WhatsAppButton } from "@/components/ContactButtons";
 import { CheckIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta("/diaspora", "Diaspora : un proche décédé au Sénégal", "Vous vivez en France, en Italie, aux États-Unis ou ailleurs et un proche est décédé au Sénégal ? Nous gérons tout sur place et vous informons sur WhatsApp, 24 h/24.");
+export const metadata: Metadata = pageMeta("/diaspora", "Diaspora : rapatriement de corps et obsèques au Sénégal", "Un proche est décédé à l'étranger ou au Sénégal ? Rapatriement du corps vers le Sénégal, démarches et inhumation : nous gérons tout sur place et vous informons sur WhatsApp, 24 h/24.");
 
 const etapes = [
   { t: "Contactez-nous sur WhatsApp", d: `Écrivez ou appelez le ${site.phoneIntl}, à toute heure. Nous répondons en moins de 15 minutes.` },
   { t: "Nous agissons sur place", d: "Nous nous rendons à l'hôpital ou au domicile, et nous prenons le relais avec les proches présents." },
   { t: "Vous validez à distance", d: "Devis, choix de la formule, date de l'inhumation : vous décidez, nous exécutons." },
   { t: "Vous suivez chaque étape", d: "Photos et messages à chaque étape clé, sur WhatsApp, quel que soit votre fuseau horaire." },
+];
+
+const rapatriement = [
+  "Nous faisons le lien avec l'agence funéraire du pays de départ et la famille",
+  "Nous vous aidons à réunir les documents demandés pour le transport du corps",
+  "Nous accueillons le défunt à son arrivée à l'aéroport de Dakar",
+  "Nous assurons la suite jusqu'à l'inhumation, selon les rites de la famille",
 ];
 
 const avantages = [
@@ -73,6 +80,16 @@ export default function Diaspora() {
           </ol>
         </div>
       </section>
+      <section id="rapatriement" className="container-site scroll-mt-24 py-14 md:py-20">
+        <h2 className="font-serif text-4xl font-semibold text-cedre">Rapatriement du corps vers le Sénégal</h2>
+        <p className="lead mt-4 max-w-[60ch]">
+          Votre proche est décédé à l&apos;étranger et la famille souhaite l&apos;inhumer au Sénégal ? Nous organisons son retour avec vous.
+        </p>
+        <ul className="mt-6 grid gap-3 text-ink/85 sm:grid-cols-2">
+          {rapatriement.map((a) => <li key={a} className="flex gap-3"><CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-bronze" /> {a}</li>)}
+        </ul>
+        <p className="mt-6 text-ink/80">Le prix dépend du pays de départ : nous vous faisons un devis avant tout engagement.</p>
+      </section>
       <section className="bg-pierre-dark py-14 text-ink md:py-20">
         <div className="container-site grid gap-10 md:grid-cols-2 md:items-center">
           <div>
@@ -85,7 +102,7 @@ export default function Diaspora() {
             <p className="text-sm text-ink/80">Depuis l&apos;étranger, composez :</p>
             <a href={site.tel} className="mt-1 block font-serif text-[clamp(1.6rem,7.5vw,2.6rem)] leading-tight font-bold whitespace-nowrap text-[#1f4e8c] transition-colors hover:text-cedre">{site.phoneIntl}</a>
             <div className="mt-5 flex flex-col gap-3">
-              <WhatsAppButton text="Bonjour, je vis à l'étranger et j'ai besoin d'une prise en charge funéraire au Sénégal." />
+              <WhatsAppButton text="Bonjour, je vis à l'étranger et j'ai besoin d'une prise en charge funéraire ou d'un rapatriement au Sénégal." />
               <Link href="/demande?origine=etranger" className="btn btn-gold">Remplir une demande</Link>
             </div>
           </div>
