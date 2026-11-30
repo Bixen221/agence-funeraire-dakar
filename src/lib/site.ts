@@ -8,7 +8,7 @@ export const site = {
   email: "chararibou66@gmail.com",
   address: "Cité Damel, Dakar",
   zone: "Dakar, tout le Sénégal et accompagnement des familles à l'étranger",
-  url: "https://agence-funeraire-dakar.vercel.app",
+  url: "https://agencefunerairedakar.netlify.app",
 };
 
 export function whatsappLink(text?: string) {
