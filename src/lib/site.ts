@@ -5,7 +5,7 @@ export const site = {
   phoneIntl: "+221 77 796 86 57",
   tel: "tel:+221777968657",
   whatsappNumber: "221777968657",
-  email: "chararibou66@gmail.com",
+  email: "agencefunerairedakar@gmail.com",
   address: "Cité Damel, Dakar",
   zone: "Dakar, tout le Sénégal et accompagnement des familles à l'étranger",
   url: "https://agencefunerairedakar.netlify.app",
