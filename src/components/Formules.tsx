@@ -1,10 +1,26 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { formules } from "@/lib/site";
 import { CheckIcon } from "./Icons";
 
 type C = "musulmane" | "chretienne";
+
+const photos: Record<C, { src: string; alt: string; legende: string; credit: string }> = {
+  musulmane: {
+    src: "/mosquee-divinite.jpg",
+    alt: "La mosquée de la Divinité à Ouakam, au bord de l'océan",
+    legende: "Dans le respect des rites musulmans",
+    credit: "Mosquée de la Divinité, Ouakam. Photo Eyelit Studio, Unsplash",
+  },
+  chretienne: {
+    src: "/eglise-palmiers.jpg",
+    alt: "Une église blanche entourée de palmiers",
+    legende: "Dans le respect des rites chrétiens",
+    credit: "Photo Stephen Walker, Unsplash",
+  },
+};
 
 export function Formules() {
   const [c, setC] = useState<C>("musulmane");
@@ -40,7 +56,25 @@ export function Formules() {
           </button>
         ))}
       </div>
-      <div key={`${c}-${shown}`} className="mt-8 grid gap-5 md:grid-cols-3">
+      <figure className="relative mt-8 h-56 overflow-hidden rounded-2xl bg-cedre sm:h-60 md:h-72">
+        {(Object.keys(photos) as C[]).map((k) => (
+          <Image
+            key={k}
+            src={photos[k].src}
+            alt={photos[k].alt}
+            fill
+            sizes="(min-width: 72rem) 72rem, 100vw"
+            aria-hidden={c !== k}
+            className={`object-cover transition-[opacity,scale] duration-700 ease-out ${k === "chretienne" ? "object-[center_30%]" : "object-[center_45%]"} ${c === k ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}
+          />
+        ))}
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-cedre-deep/85 via-cedre-deep/20 to-transparent" />
+        <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 p-4 sm:p-6">
+          <span key={c} className="anim-fade-up font-serif text-xl font-semibold text-white sm:text-3xl">{photos[c].legende}</span>
+          <span className="text-[0.7rem] text-white/75">{photos[c].credit}</span>
+        </figcaption>
+      </figure>
+      <div key={`${c}-${shown}`} className="mt-6 grid gap-5 md:grid-cols-3">
         {formules[c].map((f, i) => (
           <article
             key={f.nom}
