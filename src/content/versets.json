@@ -1,0 +1,10 @@
+{
+  "musulmane": {
+    "texte": "Ceux qui disent, quand un malheur les atteint : “Certes, nous sommes à Allah, et c'est à Lui que nous retournerons.”",
+    "reference": "Coran, sourate Al-Baqara (2), verset 156"
+  },
+  "chretienne": {
+    "texte": "Je suis la résurrection et la vie. Celui qui croit en moi vivra, quand même il serait mort.",
+    "reference": "Bible, Évangile selon saint Jean, chapitre 11, verset 25"
+  }
+}

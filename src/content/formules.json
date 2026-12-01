@@ -1,0 +1,112 @@
+{
+  "musulmane": [
+    {
+      "nom": "Simple",
+      "accroche": "L'essentiel, pris en charge avec soin.",
+      "prix": 150000,
+      "inclus": [
+        "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
+        "Lavage mortuaire",
+        "Corbillard vers le cimetière",
+        "Prière mortuaire",
+        "Inhumation au cimetière"
+      ],
+      "miseEnAvant": false
+    },
+    {
+      "nom": "Classique",
+      "accroche": "L'essentiel, avec une tombe décorée.",
+      "prix": 250000,
+      "inclus": [
+        "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
+        "Lavage mortuaire",
+        "Corbillard vers le cimetière",
+        "Prière mortuaire",
+        "Inhumation au cimetière",
+        "Décoration de la tombe",
+        "1 bus offert sur demande"
+      ],
+      "miseEnAvant": true
+    },
+    {
+      "nom": "Complète",
+      "accroche": "Tout est prévu, jusqu'à la prière du 40e jour.",
+      "prix": 450000,
+      "inclus": [
+        "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
+        "Lavage mortuaire",
+        "Corbillard vers le cimetière",
+        "Prière mortuaire",
+        "Inhumation au cimetière",
+        "Décoration de la tombe",
+        "Prière du 40e jour sur demande",
+        "2 bus offerts"
+      ],
+      "miseEnAvant": false
+    },
+    {
+      "nom": "Spéciale",
+      "accroche": "Une cérémonie sur mesure, préparée avec vous selon vos souhaits.",
+      "prix": null,
+      "inclus": [],
+      "miseEnAvant": false
+    }
+  ],
+  "chretienne": [
+    {
+      "nom": "Simple",
+      "accroche": "L'essentiel, pris en charge avec soin.",
+      "prix": 600000,
+      "inclus": [
+        "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
+        "Veillée de prière",
+        "Chorale sur demande",
+        "Préparation du corps",
+        "Cercueil fourni",
+        "Corbillard vers le cimetière",
+        "Réservation du caveau"
+      ],
+      "miseEnAvant": false
+    },
+    {
+      "nom": "Classique",
+      "accroche": "L'essentiel, avec un bus pour les proches.",
+      "prix": 750000,
+      "inclus": [
+        "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
+        "Veillée de prière",
+        "Chorale sur demande",
+        "Préparation du corps",
+        "Cercueil fourni",
+        "Corbillard vers le cimetière",
+        "Réservation du caveau",
+        "1 bus offert sur demande"
+      ],
+      "miseEnAvant": true
+    },
+    {
+      "nom": "Complète",
+      "accroche": "Tout est prévu, jusqu'au dépôt de fleurs.",
+      "prix": 1000000,
+      "inclus": [
+        "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
+        "Veillée de prière",
+        "Chorale sur demande",
+        "Préparation du corps",
+        "Cercueil fourni, au choix",
+        "Corbillard vers le cimetière",
+        "Réservation du caveau",
+        "2 bus offerts sur demande",
+        "Dépôt d'une gerbe de fleurs"
+      ],
+      "miseEnAvant": false
+    },
+    {
+      "nom": "Spéciale",
+      "accroche": "Une cérémonie sur mesure, préparée avec vous selon vos souhaits.",
+      "prix": null,
+      "inclus": [],
+      "miseEnAvant": false
+    }
+  ]
+}

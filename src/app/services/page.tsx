@@ -3,8 +3,13 @@ import { pageMeta } from "@/lib/seo";
 import { Formules } from "@/components/Formules";
 import { PageHero } from "@/components/PageHero";
 import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
+import { fcfa, formules, prixMin } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta("/services", "Formules et tarifs des obsèques à Dakar", "Formules Basique, Premium et Spécial pour les familles musulmanes (dès 100 000 FCFA) et chrétiennes (dès 500 000 FCFA) à Dakar. Prix fixes, devis gratuit, 24 h/24.");
+export const metadata: Metadata = pageMeta(
+  "/services",
+  "Formules et tarifs des obsèques à Dakar",
+  `Formules ${formules.musulmane.map((f) => f.nom).join(", ")} pour les familles musulmanes (dès ${fcfa(prixMin("musulmane"))}) et chrétiennes (dès ${fcfa(prixMin("chretienne"))}) à Dakar. Prix fixes, devis gratuit, 24 h/24.`,
+);
 
 export default function Services() {
   return (

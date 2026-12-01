@@ -20,7 +20,6 @@ export const accueil = {
 
 export const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: "Agence Funéraire de Dakar, pompes funèbres à Dakar, 24 h/24 au 77 796 86 57" };
 
-const prixEnNombre = (prix: string) => prix.replace(/\D/g, "");
 
 /** Fiche « entreprise locale » lue par Google, Bing et les assistants (données structurées schema.org). */
 export const funeralHomeJsonLd = {
@@ -46,7 +45,10 @@ export const funeralHomeJsonLd = {
     opens: "00:00",
     closes: "23:59",
   },
-  priceRange: "100 000 à 1 000 000 FCFA",
+  priceRange: (() => {
+    const prix = (["musulmane", "chretienne"] as const).flatMap((c) => formules[c].map((f) => f.prix)).filter((p): p is number => typeof p === "number");
+    return `${Math.min(...prix).toLocaleString("fr-FR")} à ${Math.max(...prix).toLocaleString("fr-FR")} FCFA`;
+  })(),
   currenciesAccepted: "XOF",
   contactPoint: {
     "@type": "ContactPoint",
@@ -59,10 +61,10 @@ export const funeralHomeJsonLd = {
     "@type": "OfferCatalog",
     name: "Formules de prise en charge funéraire",
     itemListElement: (["musulmane", "chretienne"] as const).flatMap((c) =>
-      formules[c].map((f) => ({
+      formules[c].filter((f) => typeof f.prix === "number").map((f) => ({
         "@type": "Offer",
         name: `Formule ${f.nom} (familles ${c === "musulmane" ? "musulmanes" : "chrétiennes"})`,
-        price: prixEnNombre(f.prix),
+        price: String(f.prix),
         priceCurrency: "XOF",
         url: `${site.url}/services`,
       })),

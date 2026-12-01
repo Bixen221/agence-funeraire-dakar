@@ -4,6 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 import { MailIcon, PhoneIcon, PinIcon, GlobeIcon } from "@/components/Icons";
 import { faq, site } from "@/lib/site";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = pageMeta("/contact", "Contact 24 h/24 et questions fréquentes", "Contactez l'Agence Funéraire de Dakar 24 h/24 au 77 796 86 57, par téléphone ou WhatsApp. Cité Damel, Dakar. Intervention dans tout le Sénégal.");
 
@@ -35,6 +36,13 @@ export default function Contact() {
           <h2 className="font-serif text-3xl font-semibold">Besoin d&apos;aide maintenant ?</h2>
           <p className="mt-2 text-white/80">Appelez-nous ou écrivez-nous. Nous vous répondons en moins de 15 minutes.</p>
           <div className="mt-6 flex flex-col gap-3"><CallButton className="!bg-gold-btn !text-white hover:!bg-[#7d6035]" /><WhatsAppButton /></div>
+        </div>
+      </section>
+      <section id="ecrire" className="container-site scroll-mt-24 pb-16 md:pb-24">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="h2">Écrivez-nous</h2>
+          <p className="lead mt-3">Une question, une formule sur mesure ? Laissez-nous un message, nous vous répondons rapidement.</p>
+          <div className="mt-8"><ContactForm /></div>
         </div>
       </section>
       <section id="faq" className="container-site scroll-mt-24 pb-16 md:pb-24">
