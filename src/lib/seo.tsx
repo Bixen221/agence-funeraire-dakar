@@ -15,10 +15,10 @@ export function pageMeta(path: string, title: string, description: string, absol
 export const accueil = {
   titre: "Pompes funèbres à Dakar 24 h/24 · Agence Funéraire de Dakar",
   description:
-    "Pompes funèbres à Dakar : prise en charge complète du défunt, de l'hôpital à l'inhumation. Démarches, lavage mortuaire, corbillard, cimetière. Familles musulmanes, chrétiennes et diaspora. 24 h/24 au 77 796 86 57.",
+    `Pompes funèbres à Dakar : prise en charge complète du défunt, de l'hôpital à l'inhumation. Démarches, lavage mortuaire, corbillard, cimetière. Familles musulmanes, chrétiennes et diaspora. 24 h/24 au ${site.phoneDisplay}.`,
 };
 
-export const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: "Agence Funéraire de Dakar, pompes funèbres à Dakar, 24 h/24 au 77 796 86 57" };
+export const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: `Agence Funéraire de Dakar, pompes funèbres à Dakar, 24 h/24 au ${site.phoneDisplay}` };
 
 
 /** Fiche « entreprise locale » lue par Google, Bing et les assistants (données structurées schema.org). */
@@ -35,6 +35,8 @@ export const funeralHomeJsonLd = {
   telephone: site.phoneIntl,
   email: site.email,
   address: { "@type": "PostalAddress", streetAddress: "Cité Damel", addressLocality: "Dakar", addressRegion: "Dakar", addressCountry: "SN" },
+  geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+  hasMap: site.mapsUrl,
   areaServed: [
     { "@type": "City", name: "Dakar" },
     { "@type": "Country", name: "Sénégal" },

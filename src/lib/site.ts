@@ -4,15 +4,21 @@ import versetsData from "@/content/versets.json";
 export const site = {
   name: "Agence Funéraire de Dakar",
   shortName: "AFD",
-  phoneDisplay: "77 796 86 57",
-  phoneIntl: "+221 77 796 86 57",
-  tel: "tel:+221777968657",
-  whatsappNumber: "221777968657",
+  phoneDisplay: "77 380 40 50",
+  phoneIntl: "+221 77 380 40 50",
+  tel: "tel:+221773804050",
+  whatsappNumber: "221773804050",
   email: "agencefunerairedakar@gmail.com",
   address: "Cité Damel, Dakar",
+  /** Position de l'agence (14°44'57.9"N 17°27'14.8"W). */
+  geo: { lat: 14.749417, lng: -17.454111 },
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=14.749417%2C-17.454111",
   zone: "Dakar, tout le Sénégal et accompagnement des familles à l'étranger",
   url: "https://agencefunerairedakar.com",
 };
+
+/** Carte Google Maps intégrable (sans clé d'API) centrée sur l'agence. */
+export const mapsEmbedUrl = `https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=16&hl=fr&output=embed`;
 
 export function whatsappLink(text?: string) {
   const base = `https://wa.me/${site.whatsappNumber}`;
