@@ -8,6 +8,7 @@ import { CheckIcon } from "./Icons";
 type C = Communaute;
 
 const photos: Record<C, { src: string; alt: string; legende: string; credit: string }> = {
+  // Photos sous licence Unsplash : attribution non obligatoire, crédit gardé ici pour mémoire (retiré de l'affichage le 01/12/2026).
   musulmane: {
     src: "/mosquee-divinite.jpg",
     alt: "La mosquée de la Divinité à Ouakam, au bord de l'océan",
@@ -71,7 +72,6 @@ export function Formules() {
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-cedre-deep/85 via-cedre-deep/20 to-transparent" />
         <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 p-4 sm:p-6">
           <span key={c} className="anim-fade-up font-serif text-xl font-semibold text-white sm:text-3xl">{photos[c].legende}</span>
-          <span className="text-[0.7rem] text-white/75">{photos[c].credit}</span>
         </figcaption>
       </figure>
       <blockquote key={`verset-${c}`} className="anim-fade-up mx-auto mt-8 max-w-2xl text-center">
