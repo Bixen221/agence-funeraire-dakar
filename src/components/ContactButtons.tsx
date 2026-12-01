@@ -5,7 +5,7 @@ const msg = "Bonjour, j'ai besoin d'une prise en charge funéraire.";
 
 export function CallButton({ className = "" }: { className?: string }) {
   return (
-    <a href={site.tel} className={`btn btn-call ${className}`}>
+    <a href={site.tel} className={`btn btn-tel ${className}`}>
       <PhoneIcon /> Appeler
     </a>
   );
@@ -34,7 +34,7 @@ export function StickyContact() {
         <a href={whatsappLink(msg)} target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp" className="grid h-14 w-14 place-items-center rounded-full bg-wa text-white shadow-lg transition hover:scale-105 hover:bg-[#18663a]">
           <WhatsAppIcon className="h-7 w-7" />
         </a>
-        <a href={site.tel} aria-label={`Appeler le ${site.phoneDisplay}`} className="grid h-14 w-14 place-items-center rounded-full bg-[#1f4e8c] text-white shadow-lg transition hover:scale-105 hover:bg-[#173b6b]">
+        <a href={site.tel} aria-label={`Appeler le ${site.phoneDisplay}`} className="grid h-14 w-14 place-items-center rounded-full bg-appel text-white shadow-lg transition hover:scale-105 hover:bg-appel-dark">
           <PhoneIcon className="h-6 w-6" />
         </a>
       </div>

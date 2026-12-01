@@ -2,7 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { formuleParDefaut, formules, prixAffiche, site, whatsappLink, type Communaute } from "@/lib/site";
-import { envoyerNetlify, indicatifs, pays } from "@/lib/pays";
+import { drapeau, envoyerNetlify, pays, paysAvecIndicatif } from "@/lib/pays";
 import { MailIcon, WhatsAppIcon } from "./Icons";
 
 const lieux = ["À l'hôpital", "À la morgue", "Au domicile", "À l'étranger (rapatriement)", "Autre"];
@@ -12,7 +12,8 @@ type Champs = {
   prenom: string;
   nom: string;
   pays: string;
-  indicatif: string;
+  /** Pays de l'indicatif WhatsApp (code ISO, ex. SN), ou AUTRE si l'indicatif est tapé avec le numéro. */
+  paysTel: string;
   whatsapp: string;
   lieu: string;
   adresse: string;
@@ -21,7 +22,7 @@ type Champs = {
   contact_sur_place: string;
 };
 
-const libelleIndicatif = (code: string) => `${code} ${pays.filter((p) => p.indicatif === code).map((p) => p.nom).slice(0, 2).join(", ")}`;
+const indicatifDe = (code: string) => paysAvecIndicatif.find((p) => p.code === code)?.indicatif ?? "";
 
 export function DemandeForm() {
   const params = useSearchParams();
@@ -34,7 +35,7 @@ export function DemandeForm() {
     prenom: "",
     nom: "",
     pays: etranger ? "" : "Sénégal",
-    indicatif: etranger ? "" : "+221",
+    paysTel: etranger ? "" : "SN",
     whatsapp: "",
     lieu: "",
     adresse: "",
@@ -61,7 +62,7 @@ export function DemandeForm() {
 
   function choisirPays(nom: string) {
     const p = pays.find((x) => x.nom === nom);
-    setV((old) => ({ ...old, pays: nom, indicatif: p?.indicatif || old.indicatif }));
+    setV((old) => ({ ...old, pays: nom, paysTel: p?.indicatif ? p.code : old.paysTel }));
   }
 
   function choisirCommunaute(c: Communaute | "") {
@@ -78,7 +79,8 @@ export function DemandeForm() {
     if (n === 0) {
       if (!v.prenom.trim() || !v.nom.trim()) return "Merci d'indiquer votre prénom et votre nom.";
       if (!v.pays) return "Merci de choisir votre pays de résidence.";
-      if (!v.indicatif) return "Merci de choisir l'indicatif de votre numéro WhatsApp.";
+      if (!v.paysTel) return "Merci de choisir l'indicatif de votre numéro WhatsApp.";
+      if (v.paysTel === "AUTRE" && !v.whatsapp.trim().startsWith("+")) return "Merci d'indiquer votre numéro WhatsApp avec son indicatif, par exemple +44 7700 900000.";
       if (v.whatsapp.replace(/\D/g, "").length < 6) return "Merci d'indiquer votre numéro WhatsApp.";
     }
     if (n === 1 && !v.lieu) return "Merci d'indiquer où se trouve le défunt.";
@@ -97,7 +99,7 @@ export function DemandeForm() {
     setEtape((n) => n - 1);
   }
 
-  const numero = () => `${v.indicatif} ${v.whatsapp.trim()}`;
+  const numero = () => [indicatifDe(v.paysTel), v.whatsapp.trim()].filter(Boolean).join(" ");
   const communauteLabel = v.communaute === "chretienne" ? "Chrétienne" : v.communaute === "musulmane" ? "Musulmane" : "";
 
   function message() {
@@ -168,7 +170,7 @@ export function DemandeForm() {
         <p className="mt-3 text-lg text-ink/90">Votre demande a bien été reçue. Un de nos agents vous contactera dans les 30 minutes sur WhatsApp, au {numero()}.</p>
         <p className="mt-3 text-ink/80">Si c&apos;est urgent, vous pouvez aussi nous appeler directement au {site.phoneDisplay}, de jour comme de nuit.</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <a href={site.tel} className="btn btn-call">Appeler le {site.phoneDisplay}</a>
+          <a href={site.tel} className="btn btn-tel">Appeler le {site.phoneDisplay}</a>
           <a href={whatsappLink()} target="_blank" rel="noopener" className="btn btn-wa"><WhatsAppIcon /> WhatsApp</a>
         </div>
       </div>
@@ -211,11 +213,12 @@ export function DemandeForm() {
             <div>
               <span id="wa-label" className={label}>Numéro WhatsApp *</span>
               <div className="flex gap-2">
-                <select aria-label="Indicatif du pays" value={v.indicatif} onChange={(e) => set("indicatif", e.target.value)} className="field !w-[8.5rem] shrink-0">
+                <select aria-label="Indicatif du pays" value={v.paysTel} onChange={(e) => set("paysTel", e.target.value)} className="field !w-[7.25rem] shrink-0">
                   <option value="">Indicatif</option>
-                  {indicatifs.map((c) => <option key={c} value={c}>{libelleIndicatif(c)}</option>)}
+                  {paysAvecIndicatif.map((p) => <option key={p.code} value={p.code} aria-label={`${p.nom} ${p.indicatif}`}>{drapeau(p.code)} {p.indicatif}</option>)}
+                  <option value="AUTRE">{drapeau("")} Autre</option>
                 </select>
-                <input aria-labelledby="wa-label" value={v.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} required type="tel" inputMode="tel" autoComplete="tel-national" placeholder={v.indicatif === "+221" ? "77 000 00 00" : "Votre numéro"} className="field min-w-0" />
+                <input aria-labelledby="wa-label" value={v.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} required type="tel" inputMode="tel" autoComplete="tel-national" placeholder={v.paysTel === "SN" ? "77 000 00 00" : v.paysTel === "AUTRE" ? "+44 7700 900000" : "Votre numéro"} className="field min-w-0" />
               </div>
               <p className="mt-1.5 text-xs text-ink/70">Nous vous recontactons sur ce numéro.</p>
             </div>

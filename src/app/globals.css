@@ -7,6 +7,8 @@
   --color-gold: #b08d57;
   --color-bronze: #7a5e33;
   --color-gold-btn: #8f6f3e;
+  --color-appel: #14539a;
+  --color-appel-dark: #0f3f75;
   --color-pierre: #ffffff;
   --color-pierre-dark: #e6ede8;
   --color-ink: #1a1f1d;
@@ -27,6 +29,9 @@ body { background: var(--color-pierre); color: var(--color-ink); font-family: va
   .btn:active { transform: scale(.98); }
   .btn-call { background: var(--color-cedre); color: #fff; }
   .btn-call:hover { background: var(--color-cedre-light); }
+  /* Boutons « Appeler » : bleu choisi par Babacar (01/12/2026). */
+  .btn-tel { background: var(--color-appel); color: #fff; }
+  .btn-tel:hover { background: var(--color-appel-dark); }
   .btn-wa { background: var(--color-wa); color: #fff; }
   .btn-wa:hover { background: #18663a; }
   .btn-gold { background: var(--color-gold-btn); color: #ffffff; }
