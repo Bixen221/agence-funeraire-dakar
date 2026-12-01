@@ -30,7 +30,7 @@ export function StickyContact() {
         </div>
         <p className="mt-1.5 text-center text-xs text-ink/80">Joignables 24 h/24 au {site.phoneDisplay}</p>
       </div>
-      <div className="fixed right-6 bottom-6 z-40 hidden flex-col gap-3 md:flex">
+      <div className="fixed right-6 bottom-20 z-40 hidden flex-col gap-3 md:flex">
         <a href={whatsappLink(msg)} target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp" className="grid h-14 w-14 place-items-center rounded-full bg-wa text-white shadow-lg transition hover:scale-105 hover:bg-[#18663a]">
           <WhatsAppIcon className="h-7 w-7" />
         </a>

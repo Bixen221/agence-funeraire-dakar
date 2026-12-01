@@ -38,18 +38,18 @@ export default function Contact() {
           <div className="mt-6 flex flex-col gap-3"><CallButton /><WhatsAppButton /></div>
         </div>
       </section>
-      <section id="plan" className="container-site scroll-mt-24 pb-12 md:pb-16">
-        <h2 className="h2">Nous trouver</h2>
-        <p className="lead mt-3">{site.address}. <a href={site.mapsUrl} target="_blank" rel="noopener" className="font-medium text-bronze underline underline-offset-4 hover:text-cedre">Ouvrir l&apos;itinéraire dans Google Maps</a></p>
-        <div className="mt-6 overflow-hidden rounded-2xl border border-cedre/20 card-shadow">
-          <iframe title={`Plan d'accès : ${site.name}, ${site.address}`} src={mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block h-72 w-full md:h-96" />
-        </div>
-      </section>
       <section id="ecrire" className="container-site scroll-mt-24 pb-16 md:pb-24">
         <div className="mx-auto max-w-2xl">
           <h2 className="h2">Écrivez-nous</h2>
           <p className="lead mt-3">Une question, une formule sur mesure ? Laissez-nous un message, nous vous répondons rapidement.</p>
           <div className="mt-8"><ContactForm /></div>
+        </div>
+      </section>
+      <section id="plan" className="container-site scroll-mt-24 pb-12 md:pb-16">
+        <h2 className="h2">Nous trouver</h2>
+        <p className="lead mt-3">{site.address}. <a href={site.mapsUrl} target="_blank" rel="noopener" className="font-medium text-bronze underline underline-offset-4 hover:text-cedre">Ouvrir l&apos;itinéraire dans Google Maps</a></p>
+        <div className="mt-6 overflow-hidden rounded-2xl border border-cedre/20 card-shadow">
+          <iframe title={`Plan d'accès : ${site.name}, ${site.address}`} src={mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="block h-72 w-full md:h-96" />
         </div>
       </section>
       <section id="faq" className="container-site scroll-mt-24 pb-16 md:pb-24">
