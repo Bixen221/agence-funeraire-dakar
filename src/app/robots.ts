@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/__forms.html"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/__forms.html", "/admin", "/api/"] },
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,
   };

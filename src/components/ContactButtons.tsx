@@ -22,7 +22,7 @@ export function WhatsAppButton({ className = "", text = msg }: { className?: str
 /** Barre fixe en bas d'écran sur mobile ; boutons flottants sur grand écran. */
 export function StickyContact() {
   return (
-    <>
+    <div className="sticky-contact">
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-cedre/20 bg-white/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
         <div className="mx-auto flex max-w-md gap-3">
           <CallButton className="flex-1" />
@@ -38,6 +38,6 @@ export function StickyContact() {
           <PhoneIcon className="h-6 w-6" />
         </a>
       </div>
-    </>
+    </div>
   );
 }
