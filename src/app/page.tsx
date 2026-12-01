@@ -4,7 +4,7 @@ import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 import { Formules } from "@/components/Formules";
 import { Parcours } from "@/components/Parcours";
 import { ClockIcon, DocIcon, GlobeIcon, HandIcon } from "@/components/Icons";
-import { faq, site } from "@/lib/site";
+import { faq, formules, site } from "@/lib/site";
 
 const engagements = [
   { icon: ClockIcon, titre: "Joignables à toute heure", texte: "Un appel suffit, de jour comme de nuit, week-end compris. Nous nous déplaçons à l'hôpital ou au domicile." },
@@ -26,10 +26,10 @@ export default function Home() {
           <div className="md:pb-20">
             <p className="text-[0.95rem] text-[#d6bd8c]">Pompes funèbres à Dakar et dans tout le Sénégal</p>
             <h1 className="mt-4 max-w-[18ch] font-serif text-[clamp(2.15rem,7.2vw,3.9rem)] leading-[1.08] font-semibold tracking-[-0.015em]">
-              Nous nous occupons de tout, pour que vous puissiez vous recueillir.
+              À vos côtés, dans les moments les plus difficiles.
             </h1>
             <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-white/80">
-              De l&apos;hôpital jusqu&apos;à l&apos;inhumation, une seule équipe prend en charge le défunt et toutes les démarches. Pour les familles musulmanes et chrétiennes, au Sénégal comme à l&apos;étranger.
+              Nous nous occupons de tout, pour que vous puissiez vous recueillir. De l&apos;hôpital jusqu&apos;à l&apos;inhumation, une seule équipe prend en charge le défunt et toutes les démarches. Pour les familles musulmanes et chrétiennes, au Sénégal comme à l&apos;étranger.
             </p>
           </div>
           <div className="arch relative mx-auto w-full max-w-[26rem] bg-pierre px-7 pt-16 pb-9 text-center text-ink md:px-10 md:pt-24">
@@ -71,8 +71,8 @@ export default function Home() {
 
       <section className="container-site py-16 md:py-24">
         <div className="text-center">
-                    <h2 className="h2 mx-auto mt-3 max-w-2xl">Trois formules pour chaque communauté</h2>
-          <p className="lead mx-auto mt-4 max-w-xl">Basique, Premium ou Spécial : choisissez le niveau d&apos;accompagnement qui convient à votre famille.</p>
+                    <h2 className="h2 mx-auto mt-3 max-w-2xl">Des formules claires pour chaque communauté</h2>
+          <p className="lead mx-auto mt-4 max-w-xl">{formules.musulmane.map((f) => f.nom).join(", ").replace(/, ([^,]*)$/, " ou $1")} : choisissez le niveau d&apos;accompagnement qui convient à votre famille.</p>
         </div>
         <div className="mt-10"><Formules /></div>
       </section>

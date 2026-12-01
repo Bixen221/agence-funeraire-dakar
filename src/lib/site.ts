@@ -1,15 +1,24 @@
+import formulesData from "@/content/formules.json";
+import versetsData from "@/content/versets.json";
+
 export const site = {
   name: "Agence Funéraire de Dakar",
   shortName: "AFD",
-  phoneDisplay: "77 796 86 57",
-  phoneIntl: "+221 77 796 86 57",
-  tel: "tel:+221777968657",
-  whatsappNumber: "221777968657",
+  phoneDisplay: "77 380 40 50",
+  phoneIntl: "+221 77 380 40 50",
+  tel: "tel:+221773804050",
+  whatsappNumber: "221773804050",
   email: "agencefunerairedakar@gmail.com",
   address: "Cité Damel, Dakar",
+  /** Position de l'agence (14°44'57.9"N 17°27'14.8"W). */
+  geo: { lat: 14.749417, lng: -17.454111 },
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=14.749417%2C-17.454111",
   zone: "Dakar, tout le Sénégal et accompagnement des familles à l'étranger",
   url: "https://agencefunerairedakar.com",
 };
+
+/** Carte Google Maps intégrable (sans clé d'API) centrée sur l'agence. */
+export const mapsEmbedUrl = `https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=16&hl=fr&output=embed`;
 
 export function whatsappLink(text?: string) {
   const base = `https://wa.me/${site.whatsappNumber}`;
@@ -25,59 +34,40 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ];
 
+export type Communaute = "musulmane" | "chretienne";
+
+/** Une formule telle que saisie dans src/content/formules.json (modifiable depuis l'espace admin). */
 export type Formule = {
-  nom: "Basique" | "Premium" | "Spécial";
+  nom: string;
   accroche: string;
+  /** Prix en FCFA. null ou absent = « Sur demande ». */
+  prix?: number | null;
   inclus: string[];
-  prix: string;
   option?: string;
   miseEnAvant?: boolean;
 };
 
-const demarches = "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)";
-const optionBus = "Bus pour les proches : +50\u202f000\u00a0FCFA par bus";
+export const formules = formulesData as Record<Communaute, Formule[]>;
+export const versets = versetsData as Record<Communaute, { texte: string; reference: string }>;
 
-const basiqueMusulmane = [demarches, "Lavage mortuaire", "Corbillard vers le cimetière", "Prière mortuaire", "Inhumation au cimetière"];
-const basiqueChretienne = [demarches, "Veillée de prière", "Préparation du corps", "Cercueil fourni", "Corbillard vers le cimetière", "Réservation du caveau"];
+/** « 150 000 FCFA », ou « Sur demande » quand la formule n'a pas de prix fixe. */
+export function prixAffiche(f: Formule) {
+  return typeof f.prix === "number" ? fcfa(f.prix) : "Sur demande";
+}
 
-export const formules: Record<"musulmane" | "chretienne", Formule[]> = {
-  musulmane: [
-    { nom: "Basique", accroche: "L'essentiel, pris en charge avec soin.", inclus: basiqueMusulmane, prix: "100\u202f000 FCFA" },
-    {
-      nom: "Premium",
-      accroche: "L'essentiel, avec une tombe ornée.",
-      inclus: ["Tout le contenu de la formule Basique", "Ornement de la tombe"],
-      option: optionBus,
-      prix: "200\u202f000 FCFA",
-      miseEnAvant: true,
-    },
-    {
-      nom: "Spécial",
-      accroche: "Tout est prévu, jusqu'à l'accueil des visiteurs.",
-      inclus: ["Tout le contenu de la formule Premium", "Bâche et traiteur pour accueillir les visiteurs"],
-      option: optionBus,
-      prix: "350\u202f000 FCFA",
-    },
-  ],
-  chretienne: [
-    { nom: "Basique", accroche: "L'essentiel, pris en charge avec soin.", inclus: basiqueChretienne, prix: "500\u202f000 FCFA" },
-    {
-      nom: "Premium",
-      accroche: "L'essentiel, avec un caveau orné.",
-      inclus: ["Tout le contenu de la formule Basique", "Ornement du caveau"],
-      option: optionBus,
-      prix: "650\u202f000 FCFA",
-      miseEnAvant: true,
-    },
-    {
-      nom: "Spécial",
-      accroche: "Tout est prévu, jusqu'à l'accueil des visiteurs.",
-      inclus: ["Tout le contenu de la formule Premium", "Bâche et traiteur pour accueillir les visiteurs"],
-      option: optionBus,
-      prix: "1\u202f000\u202f000 FCFA",
-    },
-  ],
-};
+/** Formule proposée par défaut (la formule recommandée, sinon la deuxième). */
+export function formuleParDefaut(c: Communaute) {
+  const liste = formules[c];
+  return (liste.find((f) => f.miseEnAvant) ?? liste[1] ?? liste[0])?.nom ?? "";
+}
+
+/** Prix d'entrée de gamme d'une communauté, pour les textes (FAQ, référencement). */
+export function prixMin(c: Communaute) {
+  const prix = formules[c].map((f) => f.prix).filter((p): p is number => typeof p === "number");
+  return prix.length ? Math.min(...prix) : null;
+}
+
+export const fcfa = (n: number | null) => (n === null ? "" : `${n.toLocaleString("fr-FR").replace(/\s/g, "\u202f")}\u00a0FCFA`);
 
 export type Etape = {
   titre: string;
@@ -162,8 +152,8 @@ export const etapes: { phase: string; items: Etape[] }[] = [
         texte: "Le défunt est transporté dignement jusqu'au cimetière.",
       },
       {
-        titre: "Ornement de la tombe",
-        texte: "Avec les formules Premium et Spécial, nous prenons en charge l'ornement de la tombe ou du caveau.",
+        titre: "Décoration de la tombe et fleurs",
+        texte: "Avec les formules Classique et Complète, nous décorons la tombe. Pour les familles chrétiennes, la formule Complète comprend le dépôt d'une gerbe de fleurs.",
       },
     ],
   },
@@ -180,7 +170,7 @@ export const faq = [
   },
   {
     q: "Combien coûte une prise en charge ?",
-    r: "Nos formules commencent à 100 000 FCFA pour les familles musulmanes et à 500 000 FCFA pour les familles chrétiennes. Avec les formules Premium et Spécial, vous pouvez ajouter des bus pour les proches, à 50\u202f000 FCFA par bus. Nous confirmons le prix avec vous dès votre appel, avant tout engagement.",
+    r: `Nos formules commencent à ${fcfa(prixMin("musulmane"))} pour les familles musulmanes et à ${fcfa(prixMin("chretienne"))} pour les familles chrétiennes. Les formules Classique et Complète comprennent des bus pour les proches. Pour une cérémonie sur mesure, la formule Spéciale est établie sur demande. Nous confirmons le prix avec vous dès votre appel, avant tout engagement.`,
   },
   {
     q: "Je vis à l'étranger. Pouvez-vous tout gérer pour ma famille ?",

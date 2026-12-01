@@ -2,17 +2,26 @@
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Formulaires</title></head>
 <body>
-  <!-- Déclaration du formulaire pour Netlify Forms (lu au déploiement, jamais affiché). -->
+  <!-- Déclaration des formulaires pour Netlify Forms (lue au déploiement, jamais affichée). -->
   <form name="demande-devis" data-netlify="true" netlify-honeypot="bot-field" hidden>
     <input type="hidden" name="form-name" value="demande-devis">
+    <input name="bot-field">
+    <input name="prenom">
+    <input name="nom">
+    <input name="pays">
+    <input name="whatsapp">
+    <input name="lieu">
+    <input name="adresse">
+    <input name="communaute">
+    <input name="formule">
+    <input name="contact_sur_place">
+  </form>
+  <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="contact">
     <input name="bot-field">
     <input name="nom">
     <input name="telephone">
     <input name="email">
-    <input name="pays">
-    <select name="lieu"><option>Autre</option></select>
-    <select name="communaute"><option>Musulmane</option></select>
-    <select name="formule"><option>Basique</option></select>
     <textarea name="message"></textarea>
   </form>
 </body>

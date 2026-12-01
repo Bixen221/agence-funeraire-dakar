@@ -2,10 +2,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { formules } from "@/lib/site";
+import { formules, prixAffiche, versets, type Communaute } from "@/lib/site";
 import { CheckIcon } from "./Icons";
 
-type C = "musulmane" | "chretienne";
+type C = Communaute;
 
 const photos: Record<C, { src: string; alt: string; legende: string; credit: string }> = {
   musulmane: {
@@ -74,34 +74,53 @@ export function Formules() {
           <span className="text-[0.7rem] text-white/75">{photos[c].credit}</span>
         </figcaption>
       </figure>
-      <div key={`${c}-${shown}`} className="mt-6 grid gap-5 md:grid-cols-3">
-        {formules[c].map((f, i) => (
-          <article
-            key={f.nom}
-            style={{ animationDelay: `${i * 120}ms` }}
-            className={`group relative flex flex-col rounded-2xl border bg-white p-6 card-shadow transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-16px_rgba(30,59,51,.35)] ${hidden ? "opacity-0" : armed ? "anim-fade-up" : ""} ${f.miseEnAvant ? "border-gold shadow-[0_10px_30px_-12px_rgba(20,35,59,.25)]" : "border-cedre/20"}`}>
-            {f.miseEnAvant && <span className="absolute -top-3 left-6 rounded-full bg-gold-btn px-3 py-1 text-xs font-semibold text-white">Recommandée</span>}
-            <h3 className="font-serif text-3xl font-semibold text-cedre">{f.nom}</h3>
-            <p className="mt-1 text-sm text-ink/80">{f.accroche}</p>
-            <ul className="mt-5 flex-1 space-y-3 text-[0.95rem]">
-              {f.inclus.map((item) => (
-                <li key={item} className="flex gap-2.5"><CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-bronze transition-transform duration-300 group-hover:scale-110" /> <span>{item}</span></li>
-              ))}
-            </ul>
-            {f.option && (
-              <p className="mt-5 rounded-xl border border-dashed border-gold bg-pierre-dark/50 px-4 py-3 text-sm text-ink">
-                <span className="block text-xs font-semibold tracking-wide text-bronze uppercase">En option</span>
-                {f.option}
-              </p>
-            )}
-            <p className="mt-6 border-t border-cedre/20 pt-4 font-serif text-3xl font-semibold whitespace-nowrap text-cedre [font-variant-numeric:lining-nums_tabular-nums]">{f.prix}</p>
-            <Link href={`/demande?formule=${encodeURIComponent(f.nom)}&communaute=${c}`} className={`btn mt-4 w-full ${f.miseEnAvant ? "btn-call" : "btn-outline text-cedre hover:bg-cedre hover:text-white"}`}>
-              Demander un devis
-            </Link>
-          </article>
-        ))}
+      <blockquote key={`verset-${c}`} className="anim-fade-up mx-auto mt-8 max-w-2xl text-center">
+        <p className="font-serif text-xl leading-relaxed text-cedre italic sm:text-2xl">« {versets[c].texte} »</p>
+        <footer className="mt-3 text-sm text-bronze">{versets[c].reference}</footer>
+      </blockquote>
+      <div key={`${c}-${shown}`} className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {formules[c].map((f, i) => {
+          const surDemande = typeof f.prix !== "number";
+          return (
+            <article
+              key={f.nom}
+              style={{ animationDelay: `${i * 120}ms` }}
+              className={`group relative flex flex-col rounded-2xl border bg-white p-6 card-shadow transition-[translate,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-16px_rgba(30,59,51,.35)] ${hidden ? "opacity-0" : armed ? "anim-fade-up" : ""} ${f.miseEnAvant ? "border-gold shadow-[0_10px_30px_-12px_rgba(20,35,59,.25)]" : "border-cedre/20"}`}>
+              {f.miseEnAvant && <span className="absolute -top-3 left-6 rounded-full bg-gold-btn px-3 py-1 text-xs font-semibold text-white">Recommandée</span>}
+              <h3 className="font-serif text-3xl font-semibold text-cedre">{f.nom}</h3>
+              <p className="mt-1 text-sm text-ink/80">{f.accroche}</p>
+              {f.inclus.length > 0 ? (
+                <ul className="mt-5 flex-1 space-y-3 text-[0.95rem]">
+                  {f.inclus.map((item) => (
+                    <li key={item} className="flex gap-2.5"><CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-bronze transition-transform duration-300 group-hover:scale-110" /> <span>{item}</span></li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-5 flex-1 text-[0.95rem] leading-relaxed text-ink/90">
+                  Rapatriement, cérémonie particulière, prestations supplémentaires : dites-nous ce que vous souhaitez, nous préparons avec vous une prise en charge sur mesure.
+                </p>
+              )}
+              {f.option && (
+                <p className="mt-5 rounded-xl border border-dashed border-gold bg-pierre-dark/50 px-4 py-3 text-sm text-ink">
+                  <span className="block text-xs font-semibold tracking-wide text-bronze uppercase">En option</span>
+                  {f.option}
+                </p>
+              )}
+              <p className="mt-6 border-t border-cedre/20 pt-4 font-serif text-3xl font-semibold whitespace-nowrap text-cedre [font-variant-numeric:lining-nums_tabular-nums] lg:text-[1.65rem]">{prixAffiche(f)}</p>
+              {surDemande ? (
+                <Link href="/contact#ecrire" className="btn btn-outline mt-4 w-full text-cedre hover:bg-cedre hover:text-white">
+                  Nous contacter
+                </Link>
+              ) : (
+                <Link href={`/demande?formule=${encodeURIComponent(f.nom)}&communaute=${c}`} className={`btn mt-4 w-full ${f.miseEnAvant ? "btn-call" : "btn-outline text-cedre hover:bg-cedre hover:text-white"}`}>
+                  Demander un devis
+                </Link>
+              )}
+            </article>
+          );
+        })}
       </div>
-      <p className="mt-6 text-center text-sm text-ink/80">Prix en francs CFA, hors options. Nous confirmons le prix avec vous dès votre appel.</p>
+      <p className="mt-6 text-center text-sm text-ink/80">Prix en francs CFA. Nous confirmons le prix avec vous dès votre appel.</p>
     </div>
   );
 }
