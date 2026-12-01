@@ -8,7 +8,7 @@ import { fcfa, formules, prixMin } from "@/lib/site";
 export const metadata: Metadata = pageMeta(
   "/services",
   "Formules et tarifs des obsèques à Dakar",
-  `Formules ${formules.musulmane.map((f) => f.nom).join(", ")} pour les familles musulmanes (dès ${fcfa(prixMin("musulmane"))}) et chrétiennes (dès ${fcfa(prixMin("chretienne"))}) à Dakar. Prix fixes, devis gratuit, 24 h/24.`,
+  `Obsèques à Dakar : familles musulmanes dès ${fcfa(prixMin("musulmane"))}, chrétiennes dès ${fcfa(prixMin("chretienne"))}. Formules à prix fixes, devis gratuit 24 h/24.`,
 );
 
 export default function Services() {

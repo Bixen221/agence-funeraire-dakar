@@ -15,7 +15,7 @@ export function pageMeta(path: string, title: string, description: string, absol
 export const accueil = {
   titre: "Pompes funèbres à Dakar 24 h/24 · Agence Funéraire de Dakar",
   description:
-    `Pompes funèbres à Dakar : prise en charge complète du défunt, de l'hôpital à l'inhumation. Démarches, lavage mortuaire, corbillard, cimetière. Familles musulmanes, chrétiennes et diaspora. 24 h/24 au ${site.phoneDisplay}.`,
+    `Pompes funèbres à Dakar 24 h/24 : de l'hôpital à l'inhumation, démarches, lavage mortuaire, corbillard. Familles musulmanes et chrétiennes. ${site.phoneDisplay}.`,
 };
 
 export const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: `Agence Funéraire de Dakar, pompes funèbres à Dakar, 24 h/24 au ${site.phoneDisplay}` };

@@ -6,7 +6,7 @@ import { WhatsAppButton } from "@/components/ContactButtons";
 import { CheckIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta("/diaspora", "Diaspora : rapatriement de corps et obsèques au Sénégal", "Un proche est décédé à l'étranger ou au Sénégal ? Rapatriement du corps vers le Sénégal, démarches et inhumation : nous gérons tout sur place et vous informons sur WhatsApp, 24 h/24.");
+export const metadata: Metadata = pageMeta("/diaspora", "Diaspora : rapatriement de corps et obsèques au Sénégal", "Rapatriement du corps vers le Sénégal, démarches et inhumation : nous gérons tout sur place pour les familles à l'étranger, informées par WhatsApp.");
 
 const etapes = [
   { t: "Contactez-nous sur WhatsApp", d: `Écrivez ou appelez le ${site.phoneIntl}, à toute heure. Nous répondons en moins de 15 minutes.` },

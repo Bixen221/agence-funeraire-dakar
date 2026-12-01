@@ -6,7 +6,7 @@ import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 import { etapes } from "@/lib/site";
 import { DemarchesGuide } from "@/components/DemarchesGuide";
 
-export const metadata: Metadata = pageMeta("/demarches", "Que faire après un décès au Sénégal ?", "Les démarches après un décès au Sénégal, de l'hôpital à l'inhumation : certificat de décès, état civil, permis d'inhumer, transport du corps, cimetière. Nous nous en chargeons.");
+export const metadata: Metadata = pageMeta("/demarches", "Que faire après un décès au Sénégal ?", "Que faire après un décès au Sénégal ? Certificat de décès, état civil, permis d'inhumer, transport du corps : les étapes, et nous nous en chargeons.");
 
 export default function Demarches() {
   return (
