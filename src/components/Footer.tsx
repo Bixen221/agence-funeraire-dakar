@@ -26,7 +26,7 @@ export function Footer() {
           <ul className="mt-3 space-y-3 text-sm">
             <li><a href={site.tel} className="flex items-center gap-2 transition-colors hover:text-gold"><PhoneIcon className="h-4 w-4" /> {site.phoneDisplay} (tél. et WhatsApp)</a></li>
             <li><a href={`mailto:${site.email}`} className="flex items-center gap-2 break-all transition-colors hover:text-gold"><MailIcon className="h-4 w-4 shrink-0" /> {site.email}</a></li>
-            <li className="flex items-center gap-2"><PinIcon className="h-4 w-4" /> {site.address}</li>
+            <li><a href={site.mapsUrl} target="_blank" rel="noopener" className="flex items-center gap-2 transition-colors hover:text-gold"><PinIcon className="h-4 w-4" /> {site.address}</a></li>
           </ul>
         </div>
       </div>
