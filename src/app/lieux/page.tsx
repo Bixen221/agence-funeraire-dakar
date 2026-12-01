@@ -4,7 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 import { LieuxListe } from "@/components/LieuxListe";
 
-export const metadata: Metadata = pageMeta("/lieux", "Morgues et cimetières de Dakar", "Morgues des hôpitaux et cimetières musulmans et chrétiens de Dakar (Yoff, Soumbédioune, Saint-Lazare, Bel-Air) où l'Agence Funéraire de Dakar intervient, avec leur plan Google Maps.");
+export const metadata: Metadata = pageMeta("/lieux", "Morgues et cimetières de Dakar", "Morgues des hôpitaux et cimetières musulmans et chrétiens de Dakar (Yoff, Soumbédioune, Saint-Lazare, Bel-Air), avec leur plan Google Maps.");
 
 export default function Lieux() {
   return (

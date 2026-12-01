@@ -20,7 +20,7 @@ export default function Home() {
     <>
       <section className="relative overflow-hidden bg-cedre text-white">
         {/* Photo : coucher de soleil à Mbodiene (Sénégal), Jametlene Reskp, Unsplash License */}
-        <Image src="/hero-mbodiene.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[50%_40%]" />
+        <Image src="/hero-mbodiene.jpg" alt="Coucher de soleil sur la côte du Sénégal" fill priority sizes="100vw" className="object-cover object-[50%_40%]" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-cedre/95 via-cedre/80 to-cedre/50" />
         <div className="container-site relative grid gap-10 pt-12 md:grid-cols-[1.15fr_1fr] md:items-end md:gap-14 md:pt-20">
           <div className="md:pb-20">
