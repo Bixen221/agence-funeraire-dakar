@@ -1,33 +1,36 @@
 /** Pays proposés dans les formulaires : le Sénégal, puis les pays où vit le plus la diaspora sénégalaise. */
-export const pays: { nom: string; indicatif: string }[] = [
-  { nom: "Sénégal", indicatif: "+221" },
-  { nom: "France", indicatif: "+33" },
-  { nom: "Italie", indicatif: "+39" },
-  { nom: "Espagne", indicatif: "+34" },
-  { nom: "Belgique", indicatif: "+32" },
-  { nom: "Suisse", indicatif: "+41" },
-  { nom: "Allemagne", indicatif: "+49" },
-  { nom: "Royaume-Uni", indicatif: "+44" },
-  { nom: "États-Unis", indicatif: "+1" },
-  { nom: "Canada", indicatif: "+1" },
-  { nom: "Gambie", indicatif: "+220" },
-  { nom: "Mauritanie", indicatif: "+222" },
-  { nom: "Mali", indicatif: "+223" },
-  { nom: "Guinée", indicatif: "+224" },
-  { nom: "Côte d'Ivoire", indicatif: "+225" },
-  { nom: "Burkina Faso", indicatif: "+226" },
-  { nom: "Guinée-Bissau", indicatif: "+245" },
-  { nom: "Cap-Vert", indicatif: "+238" },
-  { nom: "Maroc", indicatif: "+212" },
-  { nom: "Gabon", indicatif: "+241" },
-  { nom: "Cameroun", indicatif: "+237" },
-  { nom: "Émirats arabes unis", indicatif: "+971" },
-  { nom: "Arabie saoudite", indicatif: "+966" },
-  { nom: "Autre pays", indicatif: "" },
+export const pays: { nom: string; code: string; indicatif: string }[] = [
+  { nom: "Sénégal", code: "SN", indicatif: "+221" },
+  { nom: "France", code: "FR", indicatif: "+33" },
+  { nom: "Italie", code: "IT", indicatif: "+39" },
+  { nom: "Espagne", code: "ES", indicatif: "+34" },
+  { nom: "Belgique", code: "BE", indicatif: "+32" },
+  { nom: "Suisse", code: "CH", indicatif: "+41" },
+  { nom: "Allemagne", code: "DE", indicatif: "+49" },
+  { nom: "Royaume-Uni", code: "GB", indicatif: "+44" },
+  { nom: "États-Unis", code: "US", indicatif: "+1" },
+  { nom: "Canada", code: "CA", indicatif: "+1" },
+  { nom: "Gambie", code: "GM", indicatif: "+220" },
+  { nom: "Mauritanie", code: "MR", indicatif: "+222" },
+  { nom: "Mali", code: "ML", indicatif: "+223" },
+  { nom: "Guinée", code: "GN", indicatif: "+224" },
+  { nom: "Côte d'Ivoire", code: "CI", indicatif: "+225" },
+  { nom: "Burkina Faso", code: "BF", indicatif: "+226" },
+  { nom: "Guinée-Bissau", code: "GW", indicatif: "+245" },
+  { nom: "Cap-Vert", code: "CV", indicatif: "+238" },
+  { nom: "Maroc", code: "MA", indicatif: "+212" },
+  { nom: "Gabon", code: "GA", indicatif: "+241" },
+  { nom: "Cameroun", code: "CM", indicatif: "+237" },
+  { nom: "Émirats arabes unis", code: "AE", indicatif: "+971" },
+  { nom: "Arabie saoudite", code: "SA", indicatif: "+966" },
+  { nom: "Autre pays", code: "", indicatif: "" },
 ];
 
-/** Indicatifs distincts, triés, pour la liste déroulante du numéro WhatsApp. */
-export const indicatifs = Array.from(new Set(pays.map((p) => p.indicatif).filter(Boolean))).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+/** Drapeau emoji à partir du code pays ISO (SN → 🇸🇳). */
+export const drapeau = (code: string) => (code ? String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0))) : "🌐");
+
+/** Pays avec indicatif, pour la liste déroulante du numéro WhatsApp (drapeau + indicatif). */
+export const paysAvecIndicatif = pays.filter((p) => p.indicatif);
 
 /** Envoi d'un formulaire à Netlify Forms (la demande arrive par e-mail à l'agence). */
 export async function envoyerNetlify(formName: string, champs: Record<string, string>) {

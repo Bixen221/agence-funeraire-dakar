@@ -100,7 +100,7 @@ export default function Diaspora() {
           </div>
           <div className="rounded-2xl border border-cedre/20 bg-white p-6 card-shadow">
             <p className="text-sm text-ink/80">Depuis l&apos;étranger, composez :</p>
-            <a href={site.tel} className="mt-1 block font-serif text-[clamp(1.6rem,7.5vw,2.6rem)] leading-tight font-bold whitespace-nowrap text-[#1f4e8c] transition-colors hover:text-cedre">{site.phoneIntl}</a>
+            <a href={site.tel} className="mt-1 block font-serif text-[clamp(1.6rem,7.5vw,2.6rem)] leading-tight font-bold whitespace-nowrap text-appel transition-colors hover:text-cedre">{site.phoneIntl}</a>
             <div className="mt-5 flex flex-col gap-3">
               <WhatsAppButton text="Bonjour, je vis à l'étranger et j'ai besoin d'une prise en charge funéraire ou d'un rapatriement au Sénégal." />
               <Link href="/demande?origine=etranger" className="btn btn-gold">Remplir une demande</Link>
