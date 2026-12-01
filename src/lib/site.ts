@@ -4,10 +4,10 @@ import versetsData from "@/content/versets.json";
 export const site = {
   name: "Agence Funéraire de Dakar",
   shortName: "AFD",
-  phoneDisplay: "77 380 40 50",
-  phoneIntl: "+221 77 380 40 50",
-  tel: "tel:+221773804050",
-  whatsappNumber: "221773804050",
+  phoneDisplay: "78 380 40 50",
+  phoneIntl: "+221 78 380 40 50",
+  tel: "tel:+221783804050",
+  whatsappNumber: "221783804050",
   email: "agencefunerairedakar@gmail.com",
   address: "Cité Damel, Dakar",
   /** Position de l'agence (14°44'57.9"N 17°27'14.8"W). */
