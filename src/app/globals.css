@@ -16,6 +16,8 @@
 }
 
 html { scroll-behavior: smooth; }
+/* L'espace admin a sa propre barre « Enregistrer » en bas d'écran. */
+body:has([data-admin]) .sticky-contact { display: none; }
 body { background: var(--color-pierre); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 @utility container-site { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; @media (width >= 48rem) { padding-inline: 2rem; } }

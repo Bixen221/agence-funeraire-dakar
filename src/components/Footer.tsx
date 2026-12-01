@@ -31,7 +31,10 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="container-site py-5 text-xs text-white/50">© {new Date().getFullYear()} {site.name}. Tous droits réservés.</p>
+        <div className="container-site flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-white/50">
+          <p>© {new Date().getFullYear()} {site.name}. Tous droits réservés.</p>
+          <Link href="/admin" rel="nofollow" className="transition-colors hover:text-gold">Espace admin</Link>
+        </div>
       </div>
     </footer>
   );
