@@ -36,6 +36,11 @@ export const nav = [
 
 export type Communaute = "musulmane" | "chretienne";
 
+/** Communauté affichée et proposée en premier (onglet actif par défaut des formules). Les familles chrétiennes sont la cible prioritaire. */
+export const communauteParDefaut: Communaute = "chretienne";
+/** Ordre d'affichage des communautés (onglets, listes de choix). */
+export const ordreCommunautes: readonly Communaute[] = ["chretienne", "musulmane"];
+
 /** Une formule telle que saisie dans src/content/formules.json (modifiable depuis l'espace admin). */
 export type Formule = {
   nom: string;

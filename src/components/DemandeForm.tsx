@@ -1,7 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { formuleParDefaut, formules, prixAffiche, site, whatsappLink, type Communaute } from "@/lib/site";
+import { communauteParDefaut, formuleParDefaut, formules, prixAffiche, site, whatsappLink, type Communaute } from "@/lib/site";
 import { drapeau, envoyerNetlify, pays, paysAvecIndicatif } from "@/lib/pays";
 import { MailIcon, WhatsAppIcon } from "./Icons";
 
@@ -40,7 +40,7 @@ export function DemandeForm() {
     lieu: "",
     adresse: "",
     communaute: communauteInit,
-    formule: formules[communauteInit || "musulmane"].some((f) => f.nom === formuleParam) ? formuleParam : formuleParDefaut(communauteInit || "musulmane"),
+    formule: formules[communauteInit || communauteParDefaut].some((f) => f.nom === formuleParam) ? formuleParam : formuleParDefaut(communauteInit || communauteParDefaut),
     contact_sur_place: "",
   }));
   const [etape, setEtape] = useState(0);
@@ -73,7 +73,7 @@ export function DemandeForm() {
     });
   }
 
-  const formulesDispo = formules[v.communaute || "musulmane"];
+  const formulesDispo = formules[v.communaute || communauteParDefaut];
 
   function erreurEtape(n: number) {
     if (n === 0) {
@@ -245,8 +245,8 @@ export function DemandeForm() {
               <label className="block"><span className={label}>Communauté *</span>
                 <select value={v.communaute} onChange={(e) => choisirCommunaute(e.target.value as Communaute | "")} className="field">
                   <option value="">Choisir</option>
-                  <option value="musulmane">Musulmane</option>
                   <option value="chretienne">Chrétienne</option>
+                  <option value="musulmane">Musulmane</option>
                 </select></label>
               <label className="block"><span className={label}>Formule souhaitée</span>
                 <select value={v.formule} onChange={(e) => set("formule", e.target.value)} className="field">
