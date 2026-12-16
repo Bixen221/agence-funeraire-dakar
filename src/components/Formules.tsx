@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { formules, prixAffiche, versets, type Communaute } from "@/lib/site";
+import { communauteParDefaut, formules, ordreCommunautes, prixAffiche, versets, type Communaute } from "@/lib/site";
 import { CheckIcon } from "./Icons";
 
 type C = Communaute;
@@ -23,8 +23,10 @@ const photos: Record<C, { src: string; alt: string; legende: string; credit: str
   },
 };
 
+const onglets: Record<C, string> = { chretienne: "Familles chrétiennes", musulmane: "Familles musulmanes" };
+
 export function Formules() {
-  const [c, setC] = useState<C>("musulmane");
+  const [c, setC] = useState<C>(communauteParDefaut);
   // Animation : les cartes apparaissent l'une après l'autre au défilement et à chaque changement d'onglet.
   // Sans JavaScript ou avec « réduire les animations », tout s'affiche directement.
   const ref = useRef<HTMLDivElement>(null);
@@ -50,8 +52,8 @@ export function Formules() {
   return (
     <div ref={ref}>
       <div role="tablist" aria-label="Choisir la communauté" className="relative mx-auto flex w-full max-w-md rounded-full border border-cedre/25 bg-white p-1">
-        <span aria-hidden="true" className={`absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-cedre transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${c === "chretienne" ? "translate-x-full" : "translate-x-0"}`} />
-        {([["musulmane", "Familles musulmanes"], ["chretienne", "Familles chrétiennes"]] as const).map(([k, label]) => (
+        <span aria-hidden="true" className={`absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-cedre transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${c === ordreCommunautes[1] ? "translate-x-full" : "translate-x-0"}`} />
+        {ordreCommunautes.map((k) => [k, onglets[k]] as const).map(([k, label]) => (
           <button key={k} role="tab" aria-selected={c === k} onClick={() => setC(k)} className={`relative z-10 flex-1 rounded-full px-3 py-2.5 text-sm font-semibold transition-colors duration-300 sm:text-base ${c === k ? "text-white" : "text-cedre/80 hover:text-bronze"}`}>
             {label}
           </button>

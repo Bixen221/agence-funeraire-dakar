@@ -4,7 +4,7 @@ import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 import { Formules } from "@/components/Formules";
 import { Parcours } from "@/components/Parcours";
 import { ClockIcon, DocIcon, GlobeIcon, HandIcon } from "@/components/Icons";
-import { faq, formules, site } from "@/lib/site";
+import { communauteParDefaut, faq, formules, site } from "@/lib/site";
 
 const engagements = [
   { icon: ClockIcon, titre: "Joignables à toute heure", texte: "Un appel suffit, de jour comme de nuit, week-end compris. Nous nous déplaçons à l'hôpital ou au domicile." },
@@ -72,7 +72,7 @@ export default function Home() {
       <section className="container-site py-16 md:py-24">
         <div className="text-center">
                     <h2 className="h2 mx-auto mt-3 max-w-2xl">Des formules claires pour chaque communauté</h2>
-          <p className="lead mx-auto mt-4 max-w-xl">{formules.musulmane.map((f) => f.nom).join(", ").replace(/, ([^,]*)$/, " ou $1")} : choisissez le niveau d&apos;accompagnement qui convient à votre famille.</p>
+          <p className="lead mx-auto mt-4 max-w-xl">{formules[communauteParDefaut].map((f) => f.nom).join(", ").replace(/, ([^,]*)$/, " ou $1")} : choisissez le niveau d&apos;accompagnement qui convient à votre famille.</p>
         </div>
         <div className="mt-10"><Formules /></div>
       </section>
