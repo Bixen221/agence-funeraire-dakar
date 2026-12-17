@@ -81,7 +81,8 @@
         "Cercueil type 2",
         "Corbillard vers le cimetière",
         "Réservation du caveau",
-        "1 bus offert et d'autres en option"
+        "1 bus offert et d'autres en option",
+        "Décoration et entretien tombeau en option"
       ],
       "miseEnAvant": true
     },
@@ -98,7 +99,8 @@
         "Corbillard vers le cimetière",
         "Réservation du caveau",
         "2 bus offerts et d'autres en option",
-        "fleurs"
+        "fleurs",
+        "Décoration et entretien tombeau en option"
       ],
       "miseEnAvant": false
     },
