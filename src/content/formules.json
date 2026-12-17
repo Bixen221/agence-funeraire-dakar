@@ -56,31 +56,32 @@
     {
       "nom": "Simple",
       "accroche": "L'essentiel, pris en charge avec soin.",
-      "prix": 600000,
+      "prix": 650000,
       "inclus": [
         "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
-        "Veillée de prière",
-        "Chorale sur demande",
-        "Préparation du corps",
-        "Cercueil fourni",
+        "Messe funéraire",
+        "Chorale",
+        "Préparation du corps (lavage et habillement)",
+        "Cercueil type 1",
         "Corbillard vers le cimetière",
-        "Réservation du caveau"
+        "Réservation du caveau",
+        "Bus en option"
       ],
       "miseEnAvant": false
     },
     {
       "nom": "Classique",
       "accroche": "L'essentiel, avec un bus pour les proches.",
-      "prix": 750000,
+      "prix": 850000,
       "inclus": [
         "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
-        "Veillée de prière",
-        "Chorale sur demande",
-        "Préparation du corps",
-        "Cercueil fourni",
+        "Messe funéraire",
+        "Chorale",
+        "Préparation du corps (lavage et habillement)",
+        "Cercueil type 2",
         "Corbillard vers le cimetière",
         "Réservation du caveau",
-        "1 bus offert sur demande"
+        "1 bus offert et d'autres en option"
       ],
       "miseEnAvant": true
     },
@@ -90,14 +91,14 @@
       "prix": 1000000,
       "inclus": [
         "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
-        "Veillée de prière",
-        "Chorale sur demande",
-        "Préparation du corps",
-        "Cercueil fourni, au choix",
+        "Messe funéraire",
+        "Chorale",
+        "Préparation du corps (lavage et habillement)",
+        "Cercueil type 3",
         "Corbillard vers le cimetière",
         "Réservation du caveau",
-        "2 bus offerts sur demande",
-        "Dépôt d'une gerbe de fleurs"
+        "2 bus offerts et d'autres en option",
+        "fleurs"
       ],
       "miseEnAvant": false
     },
