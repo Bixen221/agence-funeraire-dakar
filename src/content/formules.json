@@ -9,38 +9,38 @@
         "Lavage mortuaire",
         "Corbillard vers le cimetière",
         "Prière mortuaire",
-        "Inhumation au cimetière"
+        "Inhumation au cimetière",
+        "Bus en option"
       ],
       "miseEnAvant": false
     },
     {
       "nom": "Classique",
       "accroche": "L'essentiel, avec une tombe décorée.",
-      "prix": 250000,
+      "prix": 300000,
       "inclus": [
         "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
         "Lavage mortuaire",
         "Corbillard vers le cimetière",
         "Prière mortuaire",
         "Inhumation au cimetière",
-        "Décoration de la tombe",
-        "1 bus offert sur demande"
+        "Tombeau (plaque nominative et aménagement type 1",
+        "1 bus offert et d'autres en option"
       ],
       "miseEnAvant": true
     },
     {
       "nom": "Complète",
       "accroche": "Tout est prévu, jusqu'à la prière du 40e jour.",
-      "prix": 450000,
+      "prix": 550000,
       "inclus": [
         "Démarches administratives (certificat de décès, état civil, permis d'inhumer, autorisation de transport)",
         "Lavage mortuaire",
         "Corbillard vers le cimetière",
         "Prière mortuaire",
         "Inhumation au cimetière",
-        "Décoration de la tombe",
-        "Prière du 40e jour sur demande",
-        "2 bus offerts"
+        "Tombeau (plaque nominative et aménagement type 2)",
+        "2 bus offerts et d'autres en option"
       ],
       "miseEnAvant": false
     },
